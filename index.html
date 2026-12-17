@@ -6,13 +6,11 @@ const $=s=>document.querySelector(s),scene=$('#scene'),track=$('#track'),host=$(
 const IW=1200,IH=400;
 const objects=[
 {id:'c_window',name:'Fenster',x:1018,y:44,w:150,h:106,msg:'„Das Fenster. Der Mond steht schon hoch. Julia wartet nicht ewig auf meinen Trank.“'},
-{id:'c_fire',name:'Kamin',x:316,y:186,w:46,h:134,msg:'„Mein Kamin. Hier brannte schon mancher Trank, aber nie einer, an den ich mich erinnern könnte.“'},
+{id:'c_fire',name:'Kamin',x:314,y:184,w:300,h:138,layer:'furniture',msg:'„Mein Kamin. Hier brannte schon mancher Trank, aber nie einer, an den ich mich erinnern könnte.“'},
 {id:'c_barrel',name:'Fass',x:92,y:252,w:64,h:68,msg:'„Das Weinfass. Fast leer. Das war nicht ich, ich schwöre es bei den Heiligen!“'},
-{id:'c_table',name:'Tisch',x:636,y:296,w:39,h:18,msg:'„Mein Arbeitstisch. Er ist stabiler als mein Gedächtnis, das steht fest.“'},
-{id:'c_shelfL1',name:'Linkes Regalbrett oben',x:92,y:98,w:19,h:11,msg:'„Das obere Regalbrett hält meine Vorräte. Es hält besser als mein Gedächtnis.“'},
-{id:'c_shelfL2',name:'Linkes Regalbrett unten',x:120,y:179,w:30,h:12,msg:'„Das untere linke Brett knarrt. Vielleicht ächzt es über meine Ordnung.“'},
-{id:'c_shelfR1',name:'Rechtes Regalbrett oben',x:772,y:116,w:27,h:12,msg:'„Ein langes Brett für Bücher und Schalen. Platz ist da; Ordnung offenbar nicht.“'},
-{id:'c_shelfR2',name:'Rechtes Regalbrett unten',x:724,y:199,w:27,h:12,msg:'„Das Brett darunter ist vollgestellt. Ich sollte aufräumen, sobald ich mich erinnere, wie.“'},
+{id:'c_table',name:'Tisch',x:630,y:289,w:548,h:91,layer:'furniture',msg:'„Mein Arbeitstisch. Er ist stabiler als mein Gedächtnis, das steht fest.“'},
+{id:'c_shelfL',name:'Linkes Regal',x:40,y:60,w:216,h:140,layer:'furniture',msg:'„Das obere Regalbrett hält meine Vorräte. Es hält besser als mein Gedächtnis.“'},
+{id:'c_shelfR',name:'Rechtes Regal',x:638,y:70,w:348,h:156,layer:'furniture',msg:'„Ein langes Brett für Bücher und Schalen. Platz ist da; Ordnung offenbar nicht.“'},
 {id:'c_lamp1',name:'Laterne links',x:251,y:34,w:26,h:43,msg:'„Eine Laterne. Sie brennt seit dem Abendgebet. Ich sollte ihr dankbar sein, ich sehe sonst nichts.“'},
 {id:'c_lamp2',name:'Laterne rechts',x:685,y:34,w:27,h:40,msg:'„Meine zweite Laterne. Gleiche Flamme, gleiche Aufgabe: mir beim Suchen zu leuchten.“'},
 {id:'c_pans',name:'Kupferpfanne links',x:280,y:37,w:28,h:56,msg:'„Zwei Kupferpfannen an der Wand. Zu schön zum Benutzen, zu schwer zum Ignorieren.“'},
@@ -29,7 +27,6 @@ const objects=[
 {id:'c_pot4',name:'Tonbecher rechts unten',x:752,y:164,w:24,h:34,msg:'„Ein brauner Becher. Ich sollte mir merken, wo ich die Dinge hinstelle.“'},
 {id:'c_book3',name:'Buch Mitte rechts',x:805,y:157,w:47,h:38,msg:'„Schon wieder eins. Irgendwo darin steht bestimmt, was ich gerade suche. Vermutlich auf Seite zweihundert.“'},
 {id:'c_bowl2',name:'Schale rechts unten',x:881,y:167,w:40,h:42,msg:'„Eine Schale mit etwas darin. Ich glaube, früher war es Brei. Ich traue mich nicht, nachzusehen.“'},
-{id:'c_cactusplant',name:'Pflanze rechts',x:864,y:72,w:29,h:27,msg:'„Eine kleine Blüte auf dem Regal. Sie sieht aus, als hätte sie einen Stachel gegen jede Frage.“'},
 {id:'c_pot5',name:'Töpfchen ganz rechts',x:942,y:163,w:22,h:35,msg:'„Ein Tontöpfchen am Rand des Regals. Hoffentlich fällt es nicht hinunter.“'},
 {id:'c_cauldron',name:'Kessel',x:435,y:224,w:58,h:68,msg:'„Mein Kessel. Wenn er reden könnte, würde er mir sagen, was ich vergessen habe.“'},
 {id:'c_bowl3',name:'Schale Tisch',x:775,y:265,w:38,h:30,msg:'„Eine flache Schale auf dem Tisch. Nützlich beim Kochen, leider nicht beim Erinnern.“'},
@@ -44,7 +41,7 @@ const objects=[
 ];
 let offset=0,worldW=0,sceneH=0,got=new Set(),finished=false,storyIndex=0;
 /* Hotspots in Prozent des Bildes */
-objects.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='hotspot';b.style.left=(o.x/IW*100)+'%';b.style.top=(o.y/IH*100)+'%';b.style.width=(o.w/IW*100)+'%';b.style.height=(o.h/IH*100)+'%';b.dataset.id=o.id;b.setAttribute('aria-label',o.name);b.addEventListener('click',e=>{e.stopPropagation();if(moved)return;activate(o)});host.append(b)});
+objects.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='hotspot';b.style.left=(o.x/IW*100)+'%';b.style.top=(o.y/IH*100)+'%';b.style.width=(o.w/IW*100)+'%';b.style.height=(o.h/IH*100)+'%';b.dataset.id=o.id;b.style.zIndex=o.layer==='furniture'?'1':(o.id==='c_cauldron'?'30':(o.slot!==undefined?'20':'10'));b.setAttribute('aria-label',o.name);b.addEventListener('click',e=>{e.stopPropagation();if(moved)return;activate(o)});host.append(b)});
 let moved=false;
 function resize(){const sw=scene.clientWidth,sh=scene.clientHeight;/* Bild füllt die Höhe; ist die Szene breiter als das Bild, füllt die Breite */worldW=Math.max(sw,sh*IW/IH);track.style.width=worldW+'px';move(offset)}
 function move(x){const max=Math.max(0,worldW-scene.clientWidth);offset=Math.max(0,Math.min(max,x));track.style.transform=`translate3d(${-offset}px,0,0)`;$('#left').disabled=offset<1;$('#right').disabled=offset>max-1;const f=$('#friar');f.style.left=offset>max*.58?'auto':'4px';f.style.right=offset>max*.58?'4px':'auto'}
@@ -59,7 +56,9 @@ scene.addEventListener('wheel',e=>{e.preventDefault();move(offset+(Math.abs(e.de
 function say(t){line.textContent=t}function open(html,locked){content.innerHTML=html;dialog.classList.toggle('nox',!!locked);$('#close').style.display=locked?'none':'';shade.classList.add('open')}function close(){shade.classList.remove('open')}$('#close').onclick=close;shade.addEventListener('click',e=>{if(e.target===shade&&!dialog.classList.contains('nox'))close()});
 /* Ablauf: erst Lorenzo sagt, was es ist, dann Fenster, dann Aufgabe */
 let pending=null;
-function activate(o){if(o.slot===undefined){say(o.msg);return}if(got.has(o.id)){say('„Das habe ich schon ins Körbchen gelegt.“');return}say(o.intro);clearTimeout(pending);pending=setTimeout(()=>puzzle(o),1800)}
+function activate(o){if(o.id==='c_cauldron'){inventory();return}if(o.slot===undefined){say(o.msg);return}if(got.has(o.id)){say('„Das habe ich schon ins Körbchen gelegt.“');return}confirmAction(o)}
+function confirmAction(o){clearTimeout(pending);open(heading('Gegenstand untersuchen?','Das könnte ein Gegenstand sein.')+'<div class="story-actions"><button class="action" id="continueAction">Weiter</button><button class="action" id="cancelAction">Abbrechen</button></div>');$('#continueAction').onclick=()=>{close();if(got.has(o.id)){say('„Das habe ich schon ins Körbchen gelegt.“');return}say(o.intro);pending=setTimeout(()=>puzzle(o),1800)};$('#cancelAction').onclick=close}
+function inventory(){const found=objects.filter(x=>x.slot!==undefined&&got.has(x.id));const body=found.length?'<p class="sub">Im Körbchen hast du bereits:</p><ul>'+found.map(x=>'<li>'+x.name+'</li>').join('')+'</ul>':'<p class="sub">„Mein Körbchen ist noch leer. Hilfst du mir, die fünf Zutaten zu finden?“</p>';open(heading('Im Körbchen','Lorenzo schaut nach, was du schon gefunden hast.')+body)}
 function heading(t,d){return `<h2>${t}</h2><p class="sub">${d}</p>`}
 function puzzle(o){switch(o.slot){case 0:families(o);break;case 1:quotes(o);break;case 2:chronology(o);break;case 3:quiz(o,0);break;case 4:quiz(o,1)}}
 function families(o){const people=['Romeo','Julia','Benvolio','Tybalt','Mercutio','Amme','Fürst Escalus','Paris'],teams=['Montague','Capulet','Auf des Fürsten Seite'];open(heading('Salz: Wer gehört wohin?','Lorenzo murmelt: „Für das Salz muss ich die Familien auseinanderhalten.“ Ordne jede Figur einer Seite zu.')+`<div class="row">${people.map((x,i)=>`<label class="person"><span>${x}</span><select data-person="${i}"><option value="">Seite wählen…</option>${teams.map((g,j)=>`<option value="${j}">${g}</option>`).join('')}</select></label>`).join('')}</div><button class="action" id="check">Prüfen</button><div class="feedback" id="fb"></div>`);$('#check').onclick=()=>{const ans=[0,1,0,1,2,1,2,2],ss=[...content.querySelectorAll('select')];if(ss.some(x=>x.value==='')){$('#fb').textContent='Noch fehlen Zuordnungen.';return}const n=ss.filter((x,i)=>+x.value===ans[i]).length;if(n===8)success(o);else $('#fb').textContent=`${n} von 8 stimmen. Prüfe besonders die Familiennamen.`}}
