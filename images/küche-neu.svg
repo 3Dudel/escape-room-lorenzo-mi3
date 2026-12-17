@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    
+    <linearGradient id="wallBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10232c" />
+      <stop offset="45%" stop-color="#1d3a42" />
+      <stop offset="82%" stop-color="#2c2421" />
+      <stop offset="100%" stop-color="#171210" />
+    </linearGradient>
+
+    <linearGradient id="stoneLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#495a5e" />
+      <stop offset="100%" stop-color="#2d393d" />
+    </linearGradient>
+
+    <linearGradient id="stoneWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c4b3f" />
+      <stop offset="100%" stop-color="#382c24" />
+    </linearGradient>
+
+    <linearGradient id="stoneDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b3336" />
+      <stop offset="100%" stop-color="#1a2022" />
+    </linearGradient>
+
+    
+    <linearGradient id="timberGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b2316" />
+      <stop offset="55%" stop-color="#24140c" />
+      <stop offset="100%" stop-color="#140a06" />
+    </linearGradient>
+
+    <linearGradient id="plankWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e6336" />
+      <stop offset="55%" stop-color="#6e4020" />
+      <stop offset="100%" stop-color="#3d210f" />
+    </linearGradient>
+
+    
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#081526" />
+      <stop offset="55%" stop-color="#133d4f" />
+      <stop offset="100%" stop-color="#296b70" />
+    </linearGradient>
+
+    
+    <radialGradient id="hearthGlow" cx="50%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#fff6ad" />
+      <stop offset="28%" stop-color="#ff9e2c" />
+      <stop offset="65%" stop-color="#c93616" />
+      <stop offset="100%" stop-color="#3a0d06" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="roomFirePool" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffa236" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#d9541a" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#d9541a" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="lanternAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe570" stop-opacity="0.55" />
+      <stop offset="48%" stop-color="#ff9429" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ff9429" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff5b8" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#76e3d8" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#76e3d8" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="floorPlanks" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c201e" />
+      <stop offset="60%" stop-color="#1d1514" />
+      <stop offset="100%" stop-color="#100b0b" />
+    </linearGradient>
+
+    <filter id="glowSoft" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1200" height="325" fill="url(#wallBase)" />
+
+  
+  <g id="stone-wall" stroke="#0d1518" stroke-width="2" stroke-linejoin="round">
+    
+    <path d="M-8,28 L68,26 L72,58 L-8,60 Z" fill="url(#stoneDark)" opacity="0.72" />
+    <path d="M76,26 L178,25 L174,60 L76,58 Z" fill="url(#stoneLight)" opacity="0.65" />
+    <path d="M182,25 L296,27 L292,59 L178,60 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M300,27 L426,25 L430,61 L296,59 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M434,25 L556,26 L552,59 L434,61 Z" fill="url(#stoneWarm)" opacity="0.58" />
+    <path d="M560,26 L688,25 L692,60 L556,59 Z" fill="url(#stoneLight)" opacity="0.64" />
+    <path d="M696,25 L824,27 L820,59 L696,60 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M828,27 L954,25 L958,60 L824,59 Z" fill="url(#stoneLight)" opacity="0.64" />
+    <path d="M962,25 L1086,26 L1082,59 L962,60 Z" fill="url(#stoneWarm)" opacity="0.6" />
+    <path d="M1090,26 L1208,27 L1208,60 L1086,59 Z" fill="url(#stoneDark)" opacity="0.72" />
+
+    
+    <path d="M-8,64 L118,62 L122,102 L-8,104 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M126,62 L238,64 L234,101 L126,102 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M242,64 L368,62 L372,103 L238,101 Z" fill="url(#stoneWarm)" opacity="0.58" />
+    <path d="M376,62 L494,64 L490,102 L376,103 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M498,64 L624,62 L628,103 L494,102 Z" fill="url(#stoneDark)" opacity="0.66" />
+    <path d="M632,62 L756,64 L752,102 L632,103 Z" fill="url(#stoneWarm)" opacity="0.58" />
+    <path d="M760,64 L886,62 L890,103 L756,102 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M894,62 L1018,64 L1014,102 L894,103 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M1022,64 L1208,62 L1208,104 L1018,102 Z" fill="url(#stoneLight)" opacity="0.64" />
+
+    
+    <path d="M-8,108 L82,106 L86,148 L-8,150 Z" fill="url(#stoneDark)" opacity="0.7" />
+    <path d="M90,106 L208,108 L204,149 L86,148 Z" fill="url(#stoneWarm)" opacity="0.6" />
+    <path d="M212,108 L334,106 L338,148 L208,149 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M342,106 L462,108 L458,150 L338,148 Z" fill="url(#stoneDark)" opacity="0.66" />
+    <path d="M466,108 L592,106 L596,149 L462,150 Z" fill="url(#stoneWarm)" opacity="0.58" />
+    <path d="M600,106 L724,108 L720,149 L596,149 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M728,108 L852,106 L856,150 L724,149 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M860,106 L986,108 L982,149 L856,150 Z" fill="url(#stoneWarm)" opacity="0.6" />
+    <path d="M990,108 L1116,106 L1112,149 L986,149 Z" fill="url(#stoneLight)" opacity="0.64" />
+    <path d="M1120,106 L1208,108 L1208,150 L1116,149 Z" fill="url(#stoneDark)" opacity="0.7" />
+
+    
+    <path d="M-8,154 L142,152 L146,196 L-8,198 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M150,152 L272,154 L268,195 L146,196 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M276,154 L404,152 L408,197 L272,195 Z" fill="url(#stoneWarm)" opacity="0.6" />
+    <path d="M412,152 L538,154 L534,196 L408,197 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M542,154 L668,152 L672,197 L538,196 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M676,152 L804,154 L800,196 L672,197 Z" fill="url(#stoneWarm)" opacity="0.6" />
+    <path d="M808,154 L936,152 L940,197 L804,196 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M944,152 L1068,154 L1064,196 L940,197 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M1072,154 L1208,152 L1208,198 L1068,196 Z" fill="url(#stoneWarm)" opacity="0.62" />
+
+    
+    <path d="M-8,202 L94,200 L98,246 L-8,248 Z" fill="url(#stoneWarm)" opacity="0.62" />
+    <path d="M102,200 L224,202 L220,245 L98,246 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M228,202 L354,200 L358,247 L224,245 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M362,200 L488,202 L484,246 L358,247 Z" fill="url(#stoneWarm)" opacity="0.6" />
+    <path d="M492,202 L618,200 L622,247 L488,246 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M626,200 L754,202 L750,246 L622,247 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M758,202 L884,200 L888,247 L754,246 Z" fill="url(#stoneWarm)" opacity="0.62" />
+    <path d="M892,200 L1018,202 L1014,246 L888,247 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M1022,202 L1208,200 L1208,248 L1018,246 Z" fill="url(#stoneDark)" opacity="0.7" />
+
+    
+    <path d="M-8,252 L134,250 L138,318 L-8,320 Z" fill="url(#stoneDark)" opacity="0.72" />
+    <path d="M142,250 L264,252 L260,318 L138,318 Z" fill="url(#stoneWarm)" opacity="0.62" />
+    <path d="M268,252 L396,250 L400,318 L264,318 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M404,250 L532,252 L528,318 L400,318 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M536,252 L666,250 L670,318 L532,318 Z" fill="url(#stoneWarm)" opacity="0.62" />
+    <path d="M674,250 L802,252 L798,318 L670,318 Z" fill="url(#stoneLight)" opacity="0.62" />
+    <path d="M806,252 L934,250 L938,318 L802,318 Z" fill="url(#stoneDark)" opacity="0.68" />
+    <path d="M942,250 L1068,252 L1064,318 L938,318 Z" fill="url(#stoneWarm)" opacity="0.62" />
+    <path d="M1072,252 L1208,250 L1208,320 L1068,318 Z" fill="url(#stoneLight)" opacity="0.64" />
+  </g>
+
+  
+  <ellipse cx="470" cy="272" rx="250" ry="110" fill="url(#roomFirePool)" />
+
+  
+  <path d="M0,0 L1200,0 L1200,22 Q600,28 0,18 Z" fill="url(#timberGrad)" stroke="#0b0604" stroke-width="2.5" />
+  <path d="M0,22 L1200,26 L1200,38 L0,34 Z" fill="#29170e" stroke="#0b0604" stroke-width="2" />
+  <path d="M0,34 L22,34 L24,322 L0,322 Z" fill="url(#timberGrad)" stroke="#0b0604" stroke-width="2" />
+  <path d="M1176,34 L1200,34 L1200,322 L1178,322 Z" fill="url(#timberGrad)" stroke="#0b0604" stroke-width="2" />
+
+  
+  <g transform="translate(1018, 44)">
+    <path d="M0,104 L5,36 Q12,4 74,2 Q136,4 145,38 L150,102 Z" fill="#633c22" stroke="#160c07" stroke-width="4" stroke-linejoin="round" />
+    <path d="M10,96 L14,40 Q20,12 74,10 Q128,12 134,40 L138,94 Z" fill="#3d2312" stroke="#160c07" stroke-width="2.5" />
+    <path d="M16,90 L20,42 Q26,18 74,16 Q122,18 128,42 L132,88 Z" fill="url(#nightSky)" />
+    
+    <circle cx="44" cy="40" r="24" fill="url(#moonHalo)" />
+    <circle cx="44" cy="40" r="10.5" fill="#fff4b8" />
+    <circle cx="104" cy="30" r="1.6" fill="#e6ffff" />
+    <circle cx="116" cy="44" r="1.2" fill="#b8f2ff" />
+    <circle cx="88" cy="24" r="1.4" fill="#e6ffff" />
+    
+    <path d="M16,78 Q46,56 84,68 Q110,62 131,75 L132,88 L16,90 Z" fill="#0f252e" />
+    <path d="M16,84 Q52,70 90,80 Q114,75 131,83 L132,88 L16,90 Z" fill="#08161d" />
+    
+    <path d="M72,16 L76,90 M17,56 L131,54" stroke="#3b2213" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M72,16 L76,90 M17,56 L131,54" stroke="#160c07" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  
+  <g transform="translate(264, 34)">
+    <circle cx="0" cy="34" r="62" fill="url(#lanternAura)" />
+    <path d="M0,0 L0,18" stroke="#160e0b" stroke-width="3" />
+    <path d="M-11,18 L11,18 L14,42 L-14,42 Z" fill="#1c120f" stroke="#090504" stroke-width="2" />
+    <path d="M-8,21 L8,21 L10,39 L-10,39 Z" fill="#ffc43d" filter="url(#glowSoft)" />
+    <path d="M-13,18 Q0,7 13,18 Z" fill="#332018" stroke="#090504" stroke-width="2" />
+  </g>
+
+  <g transform="translate(698, 34)">
+    <circle cx="0" cy="34" r="62" fill="url(#lanternAura)" />
+    <path d="M0,0 L0,18" stroke="#160e0b" stroke-width="3" />
+    <path d="M-11,18 L11,18 L14,42 L-14,42 Z" fill="#1c120f" stroke="#090504" stroke-width="2" />
+    <path d="M-8,21 L8,21 L10,39 L-10,39 Z" fill="#ffc43d" filter="url(#glowSoft)" />
+    <path d="M-13,18 Q0,7 13,18 Z" fill="#332018" stroke="#090504" stroke-width="2" />
+  </g>
+
+  
+  <g id="hearth-oven" transform="translate(316, 186)">
+    <path d="M0,130 L6,26 Q10,2 38,2 L254,0 Q284,0 290,26 L296,130 Z" fill="#4f4239" stroke="#150d09" stroke-width="4" stroke-linejoin="round" />
+    <g stroke="#150d09" stroke-width="2" fill="#5e4e43">
+      <rect x="14" y="14" width="54" height="22" rx="4" />
+      <rect x="74" y="12" width="66" height="22" rx="4" />
+      <rect x="146" y="12" width="64" height="22" rx="4" />
+      <rect x="216" y="14" width="62" height="22" rx="4" />
+      <rect x="10" y="42" width="44" height="24" rx="4" />
+      <rect x="242" y="42" width="44" height="24" rx="4" />
+    </g>
+    <path d="M48,130 L52,58 Q56,40 78,40 L218,39 Q240,39 244,58 L248,130 Z" fill="#0b1112" stroke="#150d09" stroke-width="3" />
+    <ellipse cx="148" cy="98" rx="82" ry="38" fill="url(#hearthGlow)" filter="url(#glowSoft)" />
+    <path d="M98,122 Q112,76 132,94 Q148,50 164,88 Q184,62 202,94 Q216,82 214,122 Z" fill="#ff9f2e" stroke="#d9480f" stroke-width="2" />
+    <path d="M124,122 Q138,90 152,100 Q162,74 176,100 Q188,94 190,122 Z" fill="#fff2a6" />
+    <path d="M148,40 L148,68" stroke="#1d2224" stroke-width="3" />
+    <path d="M124,74 Q124,104 148,104 Q172,104 172,74 Z" fill="#232b2e" stroke="#0c1012" stroke-width="2.5" />
+    <ellipse cx="148" cy="74" rx="24" ry="4" fill="#3a464a" stroke="#0c1012" stroke-width="2" />
+    <path d="M94,122 L142,113 L145,124 L96,128 Z" fill="#381e11" stroke="#120804" stroke-width="2" />
+    <path d="M154,114 L204,122 L200,128 L152,124 Z" fill="#2b160c" stroke="#120804" stroke-width="2" />
+  </g>
+
+  
+  <g id="shelves-left">
+    <path d="M76,102 L80,182" stroke="#1c1009" stroke-width="7" />
+    <path d="M214,104 L218,182" stroke="#1c1009" stroke-width="7" />
+    <path d="M44,96 Q148,103 248,94 L246,110 Q148,117 46,110 Z" fill="url(#plankWarm)" stroke="#150b06" stroke-width="3" />
+    <path d="M58,176 Q152,183 252,174 L250,190 Q152,197 60,190 Z" fill="#472a18" stroke="#150b06" stroke-width="3" />
+
+    <g stroke="#160c08" stroke-width="2.5">
+      <path d="M68,66 L88,66 L85,95 L71,95 Z" fill="#2b7a5e" />
+      <ellipse cx="78" cy="66" rx="10" ry="2.8" fill="#63ebb8" />
+      <g transform="translate(114, 62) rotate(-4)">
+        <path d="M0,4 Q9,0 18,5 L18,30 Q9,25 0,29 Z" fill="#9c4828" />
+        <path d="M18,5 Q27,0 36,4 L36,29 Q27,25 18,30 Z" fill="#b85a32" />
+        <path d="M4,10 L13,11 M4,15 L13,16 M23,11 L32,10 M23,16 L32,15" stroke="#f2d59b" stroke-width="1.8" />
+      </g>
+      <path d="M178,66 L196,66 L194,95 L180,95 Z" fill="#ab6e3b" />
+    </g>
+
+    <g stroke="#160c08" stroke-width="2.5">
+      <path d="M84,142 L118,142 L114,175 L88,175 Z" fill="#8f482a" />
+      <rect x="82" y="137" width="38" height="6" fill="#dba053" />
+      <path d="M154,156 Q172,183 188,156 Z" fill="#c98842" />
+      <ellipse cx="171" cy="156" rx="17" ry="4.5" fill="#f2d172" />
+      <path d="M210,158 L226,158 L223,174 L213,174 Z" fill="#8f4528" />
+      <path d="M218,158 Q215,144 208,142 M218,158 Q223,143 230,145" stroke="#2f785f" stroke-width="2.8" fill="none" />
+      <circle cx="208" cy="142" r="3.2" fill="#ff7c4d" />
+      <circle cx="230" cy="145" r="3.2" fill="#ff7c4d" />
+    </g>
+  </g>
+
+  
+  <g id="shelves-right">
+    <path d="M674,116 L678,204" stroke="#1c1009" stroke-width="7" />
+    <path d="M882,114 L878,204" stroke="#1c1009" stroke-width="7" />
+    <path d="M642,108 Q790,116 968,107 L966,124 Q790,132 644,124 Z" fill="url(#plankWarm)" stroke="#150b06" stroke-width="3" />
+    <path d="M652,196 Q810,204 982,195 L980,212 Q810,220 654,212 Z" fill="#472a18" stroke="#150b06" stroke-width="3" />
+
+    <g stroke="#160c08" stroke-width="2.5">
+      <g transform="translate(674, 72) rotate(3)">
+        <path d="M0,4 Q10,0 20,6 L20,33 Q10,27 0,31 Z" fill="#9c4828" />
+        <path d="M20,6 Q30,0 40,4 L40,31 Q30,27 20,33 Z" fill="#b85a32" />
+        <path d="M5,11 L15,12 M5,16 L15,17 M25,12 L35,11 M25,17 L35,16" stroke="#f2d59b" stroke-width="1.8" />
+      </g>
+      <path d="M744,78 L764,78 L761,109 L747,109 Z" fill="#ab6e3b" />
+      <path d="M802,90 Q822,120 840,90 Z" fill="#c98842" />
+      <ellipse cx="821" cy="90" rx="19" ry="5" fill="#f2d172" />
+      <path d="M868,92 L886,92 L882,109 L872,109 Z" fill="#8f4528" />
+      <path d="M877,92 Q874,77 866,75 M877,92 Q882,76 890,78" stroke="#2f785f" stroke-width="3" fill="none" />
+      <circle cx="866" cy="75" r="3.5" fill="#ff7c4d" />
+      <circle cx="890" cy="78" r="3.5" fill="#ff7c4d" />
+      <path d="M922,78 L942,78 L939,108 L925,108 Z" fill="#2b7a5e" />
+      <ellipse cx="932" cy="78" rx="10" ry="2.8" fill="#63ebb8" />
+    </g>
+
+    <g stroke="#160c08" stroke-width="2.5">
+      <path d="M684,162 L720,162 L716,196 L688,196 Z" fill="#8f482a" />
+      <rect x="682" y="156" width="40" height="7" fill="#dba053" />
+      <path d="M754,166 L774,166 L771,196 L757,196 Z" fill="#ab6e3b" />
+      <g transform="translate(808, 160) rotate(-3)">
+        <path d="M0,4 Q10,0 20,6 L20,32 Q10,26 0,30 Z" fill="#7d3b22" />
+        <path d="M20,6 Q30,0 40,4 L40,30 Q30,26 20,32 Z" fill="#9c4828" />
+        <path d="M5,11 L15,12 M5,16 L15,17 M25,12 L35,11 M25,17 L35,16" stroke="#f2d59b" stroke-width="1.8" />
+      </g>
+      <path d="M884,174 Q902,202 918,174 Z" fill="#c98842" />
+      <ellipse cx="901" cy="174" rx="18" ry="5" fill="#f2d172" />
+      <path d="M944,166 L962,166 L960,195 L946,195 Z" fill="#ab6e3b" />
+    </g>
+  </g>
+
+  
+  <g stroke="#140c08" stroke-width="2.8">
+    <path d="M294,38 L294,64" stroke="#1f1714" stroke-width="3.5" />
+    <ellipse cx="294" cy="78" rx="13" ry="14" fill="#523d30" />
+    <ellipse cx="294" cy="78" rx="8.5" ry="9.5" fill="#9e7348" />
+
+    <path d="M324,38 L324,56" stroke="#1f1714" stroke-width="3.5" />
+    <ellipse cx="324" cy="68" rx="10.5" ry="11.5" fill="#4a372b" />
+    <ellipse cx="324" cy="68" rx="6.5" ry="7.5" fill="#9e7348" />
+
+    <path d="M966,38 L966,62" stroke="#1f1714" stroke-width="3.5" />
+    <ellipse cx="966" cy="76" rx="13" ry="14" fill="#523d30" />
+    <ellipse cx="966" cy="76" rx="8.5" ry="9.5" fill="#9e7348" />
+  </g>
+
+  
+  <rect x="0" y="316" width="1200" height="84" fill="url(#floorPlanks)" />
+  <g stroke="#0c0708" stroke-width="2" opacity="0.7">
+    <path d="M0,338 L1200,338" />
+    <path d="M0,362 L1200,362" />
+    <path d="M0,384 L1200,384" />
+    <path d="M240,316 L232,338 M580,338 L592,362 M890,362 L878,384" />
+  </g>
+
+  
+  <g transform="translate(88, 256)" stroke="#150c07" stroke-width="2.8">
+    <path d="M8,8 Q0,34 8,60 L54,60 Q62,34 54,8 Z" fill="#784222" />
+    <ellipse cx="31" cy="8" rx="23" ry="5" fill="#9c5b32" />
+    <path d="M4,20 Q31,24 58,20" fill="none" stroke="#24292b" stroke-width="3" />
+    <path d="M4,46 Q31,50 58,46" fill="none" stroke="#24292b" stroke-width="3" />
+  </g>
+
+  
+  <g id="right-table">
+    
+    <path d="M652,318 L668,318 L665,378 L649,378 Z" fill="#3a2012" stroke="#110804" stroke-width="2.5" />
+    <path d="M1134,318 L1152,318 L1149,378 L1131,378 Z" fill="#3a2012" stroke="#110804" stroke-width="2.5" />
+    
+    <path d="M634,294 Q900,302 1172,292 L1170,316 Q900,324 636,314 Z" fill="url(#plankWarm)" stroke="#140b06" stroke-width="3.5" />
+  </g>
+
+  
+  <g stroke="#170d09" stroke-width="2.5">
+    <path d="M686,292 Q678,279 688,262 Q702,256 714,262 Q724,279 716,292 Z" fill="#dcc28a" />
+    <path d="M690,262 L712,262 L714,256 L688,256 Z" fill="#bfa167" />
+    <path d="M776,270 Q794,294 812,270 Z" fill="#c98842" />
+    <ellipse cx="794" cy="270" rx="18" ry="5" fill="#f2d172" />
+    <path d="M868,288 L928,286 L932,294 L866,296 Z" fill="#8f582e" />
+    <ellipse cx="898" cy="284" rx="18" ry="6" fill="#d99d43" />
+    <path d="M982,266 L1002,266 L999,294 L985,294 Z" fill="#2b7a5e" />
+    <ellipse cx="992" cy="266" rx="10" ry="2.8" fill="#63ebb8" />
+    <path d="M1066,264 L1100,264 L1096,294 L1070,294 Z" fill="#8f482a" />
+    <rect x="1064" y="258" width="38" height="7" fill="#dba053" />
+  </g>
+
+  
+  <path d="M18,382 L1182,382 L1182,396 L18,396 Z" fill="#1d110c" stroke="#0c0604" stroke-width="2" />
+  <path d="M18,390 L1182,390" stroke="#3b2316" stroke-width="2" />
+</svg>

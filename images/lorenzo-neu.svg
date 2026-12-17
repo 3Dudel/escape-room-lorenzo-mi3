@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" width="200" height="320">
+  <defs>
+    <linearGradient id="robeDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b4829" />
+      <stop offset="100%" stop-color="#452d18" />
+    </linearGradient>
+    <linearGradient id="robeLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfd0b2" />
+      <stop offset="100%" stop-color="#b8a179" />
+    </linearGradient>
+    <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2c694" />
+      <stop offset="100%" stop-color="#d69c65" />
+    </linearGradient>
+  </defs>
+
+  
+  <ellipse cx="100" cy="304" rx="52" ry="9" fill="#0d0806" opacity="0.35" />
+
+  
+  <ellipse cx="78" cy="296" rx="18" ry="8" fill="#2e1d11" />
+  <ellipse cx="122" cy="296" rx="18" ry="8" fill="#2e1d11" />
+
+  
+  <path d="M52,136 Q26,216 20,294 L180,294 Q174,216 148,136 Z" fill="url(#robeDark)" stroke="#1a1009" stroke-width="5" stroke-linejoin="round" />
+
+  
+  <path d="M62,140 L138,140 L146,294 L54,294 Z" fill="url(#robeLight)" stroke="#1a1009" stroke-width="4" stroke-linejoin="round" />
+
+  
+  <path d="M58,216 Q100,226 142,216" fill="none" stroke="#8f6338" stroke-width="6" stroke-linecap="round" />
+  <path d="M98,221 L94,258 M104,221 L108,252" stroke="#8f6338" stroke-width="4" stroke-linecap="round" />
+
+  
+  <path d="M48,136 Q100,174 152,136 L142,118 Q100,138 58,118 Z" fill="#593a1f" stroke="#1a1009" stroke-width="4.5" stroke-linejoin="round" />
+
+  
+  <circle cx="52" cy="86" r="10" fill="url(#skinTone)" stroke="#1a1009" stroke-width="4" />
+  <circle cx="148" cy="86" r="10" fill="url(#skinTone)" stroke="#1a1009" stroke-width="4" />
+
+  
+  <rect x="56" y="34" width="88" height="96" rx="42" fill="url(#skinTone)" stroke="#1a1009" stroke-width="5" />
+
+  
+  <path d="M52,66 Q58,36 100,36 Q142,36 148,66 Q128,50 100,50 Q72,50 52,66 Z" fill="#a37a49" stroke="#1a1009" stroke-width="4" stroke-linejoin="round" />
+  
+  <path d="M68,38 Q100,16 132,38 Q100,48 68,38 Z" fill="#f2c694" stroke="#1a1009" stroke-width="4" stroke-linejoin="round" />
+
+  
+  <path d="M54,96 Q54,142 100,144 Q146,142 146,96 Q132,108 118,108 Q108,98 100,98 Q92,98 82,108 Q68,108 54,96 Z" fill="#ede5d1" stroke="#1a1009" stroke-width="4.5" stroke-linejoin="round" />
+
+  
+  <ellipse cx="100" cy="88" rx="9" ry="7" fill="#e09d6b" stroke="#1a1009" stroke-width="3" />
+
+  
+  <circle cx="80" cy="78" r="4.5" fill="#1a1009" />
+  <circle cx="120" cy="78" r="4.5" fill="#1a1009" />
+
+  
+  <path d="M70,68 Q80,62 88,68" fill="none" stroke="#452d18" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M112,68 Q120,62 130,68" fill="none" stroke="#452d18" stroke-width="4.5" stroke-linecap="round" />
+
+  
+  <path d="M88,106 Q100,115 112,106" fill="none" stroke="#6e3627" stroke-width="4" stroke-linecap="round" />
+</svg>
