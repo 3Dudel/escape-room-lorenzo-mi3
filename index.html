@@ -43,7 +43,7 @@ let offset=0,worldW=0,sceneH=0,got=new Set(),finished=false,storyIndex=0;
 /* Hotspots in Prozent des Bildes */
 objects.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='hotspot';b.style.left=(o.x/IW*100)+'%';b.style.top=(o.y/IH*100)+'%';b.style.width=(o.w/IW*100)+'%';b.style.height=(o.h/IH*100)+'%';b.dataset.id=o.id;b.style.zIndex=o.layer==='furniture'?'1':(o.id==='c_cauldron'?'30':(o.slot!==undefined?'20':'10'));b.setAttribute('aria-label',o.name);b.addEventListener('click',e=>{e.stopPropagation();if(moved)return;activate(o)});host.append(b)});
 let moved=false;
-function resize(){const sw=scene.clientWidth,sh=scene.clientHeight;/* Bild füllt die Höhe; ist die Szene breiter als das Bild, füllt es die Breite */worldW=Math.max(sw,sh*IW/IH);track.style.width=worldW+'px';move(offset)}
+function resize(){const sw=scene.clientWidth,sh=scene.clientHeight;/* Bild füllt die Höhe; ist die Szene breiter als das Bild, füllt die Breite */worldW=Math.max(sw,sh*IW/IH);track.style.width=worldW+'px';move(offset)}
 function move(x){const max=Math.max(0,worldW-scene.clientWidth);offset=Math.max(0,Math.min(max,x));track.style.transform=`translate3d(${-offset}px,0,0)`;$('#left').disabled=offset<1;$('#right').disabled=offset>max-1;const f=$('#friar');f.style.left=offset>max*.58?'auto':'4px';f.style.right=offset>max*.58?'4px':'auto'}
 new ResizeObserver(resize).observe(scene);addEventListener('resize',resize);setTimeout(resize,0);
 $('#left').onclick=()=>move(offset-scene.clientWidth*.72);$('#right').onclick=()=>move(offset+scene.clientWidth*.72);
